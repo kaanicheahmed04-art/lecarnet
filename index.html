@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planners PDF bilingues pour organiser budget, études, projets et quotidien.">
+  <meta name="theme-color" content="#101812">
+  <title>LECARNET — Des outils pour avancer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101812;
+      --surface: #19241d;
+      --surface-light: #202e25;
+      --text: #f5f2e9;
+      --muted: #b7c1b6;
+      --accent: #c9ef9a;
+      --accent-dark: #23351c;
+      --orange: #f0ad82;
+      --line: #39483c;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 86% 4%, rgba(116, 145, 84, .17), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.8 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .skip-link { position: absolute; left: -9999px; top: 1rem; z-index: 20; padding: .7rem 1rem; background: var(--accent); color: #172013; }
+    .skip-link:focus { left: 1rem; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(201, 239, 154, .16);
+      background: rgba(16, 24, 18, .94);
+      backdrop-filter: blur(14px);
+    }
+    .site-header::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: linear-gradient(90deg, var(--orange), var(--accent), #9bc9ff); content: ""; transform: scaleX(0); transform-origin: left; }
+    .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand { color: var(--text); font-size: 1.15rem; font-weight: 850; letter-spacing: -.06em; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+    .nav a { position: relative; color: var(--muted); font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    .nav a::after { position: absolute; right: 0; bottom: -.35rem; left: 0; height: 1px; background: var(--accent); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+    .nav a:hover, .text-link:hover { color: var(--accent); }
+    .eyebrow { margin: 0 0 .75rem; color: var(--accent); font-size: .73rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center; gap: clamp(2.5rem, 8vw, 7rem); padding-block: clamp(4rem, 10vw, 7.5rem); }
+    .hero > div:first-child { animation: fade-up .7s ease-out both; }
+    .hero h1 { max-width: 760px; margin: 0; font-size: clamp(3rem, 8vw, 6.3rem); letter-spacing: -.075em; line-height: .98; }
+    .hero h1 em, .section-title em { color: var(--accent); font-family: var(--serif); font-weight: 400; }
+    .hero-copy { max-width: 650px; margin: 1.3rem 0 0; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.7rem; }
+    .trust-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.5rem; }
+    .trust-item { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 9px; background: rgba(25,36,29,.82); transition: transform .3s ease, border-color .3s ease, background .3s ease; }
+    .trust-item:hover { transform: translateY(-4px); border-color: rgba(201,239,154,.55); background: rgba(32,46,37,.95); }
+    .trust-item strong { display: block; color: var(--text); font-size: .9rem; }
+    .trust-item span { display: block; color: var(--muted); font-size: .77rem; }
+    .button {
+      display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: .55rem;
+      padding: .65rem 1.05rem; border: 1px solid var(--line); border-radius: 8px;
+      color: var(--text); font-weight: 750; text-decoration: none; transition: transform .16s ease, background .16s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { border-color: var(--accent); background: var(--accent); color: #172013; }
+    .button-primary:hover { background: #d7f6b4; }
+    .button-secondary { background: var(--surface); }
+    .hero-art { position: relative; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; }
+    .hero-art::before { position: absolute; width: min(72vw, 270px); aspect-ratio: 1; border-radius: 50%; background: rgba(201, 239, 154, .14); content: ""; filter: blur(48px); animation: glow-breathe 7s ease-in-out infinite; }
+    .orbit { position: absolute; width: min(82vw, 330px); aspect-ratio: 1; border: 1px solid rgba(201, 239, 154, .28); border-radius: 50%; animation: orbit-breathe 7s ease-in-out infinite; }
+    .orbit::before { position: absolute; top: 11%; left: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 20px rgba(240,173,130,.9); content: ""; transform: translateX(-50%); }
+    .orbit::after { position: absolute; inset: 20px; border: 1px dashed rgba(240, 173, 130, .38); border-radius: inherit; content: ""; animation: orbit-spin 32s linear infinite; }
+    .hero-art { animation: fade-up .8s .12s ease-out both; }
+    .cover {
+      position: relative; width: 220px; min-height: 290px; padding: 1.25rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: rotate(4deg); border: 1px solid rgba(255,255,255,.2); border-radius: 5px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #d5efac, #799a6f 56%, #354d3a);
+      color: #172318; box-shadow: 0 25px 70px rgba(0,0,0,.4); transform-style: preserve-3d; animation: cover-float 6s ease-in-out infinite;
+    }
+    .cover::after { position: absolute; inset: -50% -80%; background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.36) 49%, transparent 56%); content: ""; pointer-events: none; transform: translateX(-55%) rotate(8deg); animation: cover-shine 7s 1s ease-in-out infinite; }
+    .cover small { font-size: .62rem; font-weight: 800; letter-spacing: .15em; }
+    .cover strong { max-width: 175px; font-family: var(--serif); font-size: 2.15rem; line-height: 1; }
+    .cover span { font-size: .7rem; font-weight: 700; }
+    .hero-sticker { position: relative; width: auto; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-light); color: var(--accent); font-size: .78rem; font-weight: 750; text-align: center; animation: fade-up .65s .35s ease-out both; }
+    .status-note {
+      max-width: 760px; margin: 1.5rem auto 0; padding: 1.2rem 1.35rem;
+      border: 1px solid rgba(240,173,130,.5); border-radius: 9px;
+      background: rgba(72, 49, 37, .33); color: #f6ddcc; font-size: .88rem;
+    }
+    .status-note [lang="en"] { display: block; margin-top: .4rem; }
+    .section { padding-block: 6rem; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.2rem; }
+    .section-title { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.06em; line-height: 1.05; }
+    .section-note { max-width: 350px; margin: 0; color: var(--muted); font-size: .9rem; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; }
+    .product-card { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .35s ease; animation: fade-in .55s ease-out both; }
+    .product-card::before { position: absolute; z-index: 0; top: -50%; bottom: -50%; left: -70%; width: 45%; background: linear-gradient(90deg, transparent, rgba(201,239,154,.12), transparent); content: ""; pointer-events: none; transform: skewX(-18deg); }
+    .product-card:hover { transform: translateY(-8px) scale(1.015); border-color: rgba(201,239,154,.65); box-shadow: 0 22px 48px rgba(0,0,0,.34), 0 0 24px rgba(201,239,154,.08); }
+    .product-card:hover::before { animation: card-sheen .8s ease-out; }
+    .card-art, .card-body { position: relative; z-index: 1; }
+    .card-art b { transition: transform .4s cubic-bezier(.2,.8,.2,1), color .3s ease; }
+    .product-card:hover .card-art b { color: rgba(245,242,233,.3); transform: scale(1.18) rotate(-7deg); }
+    .product-card:nth-child(2) { animation-delay: .04s; }
+    .product-card:nth-child(3) { animation-delay: .08s; }
+    .product-card:nth-child(4) { animation-delay: .12s; }
+    .product-card:nth-child(5) { animation-delay: .16s; }
+    .product-card:nth-child(6) { animation-delay: .20s; }
+    .product-card:nth-child(7) { animation-delay: .24s; }
+    .product-card:nth-child(8) { animation-delay: .28s; }
+    .product-card:nth-child(9) { animation-delay: .32s; }
+    .product-card:nth-child(10) { animation-delay: .36s; }
+    .product-card:nth-child(11) { animation-delay: .40s; }
+    .product-card:nth-child(12) { animation-delay: .44s; }
+    .product-card:nth-child(13) { animation-delay: .48s; }
+    .product-card:nth-child(14) { animation-delay: .52s; }
+    .product-card:nth-child(15) { animation-delay: .56s; }
+    .card-art { min-height: 130px; padding: 1rem; display: flex; align-items: end; justify-content: space-between; background: linear-gradient(135deg, #304634, #1a261d 72%); }
+    .product-card:nth-child(3n + 2) .card-art { background: linear-gradient(135deg, #514131, #24251e 75%); }
+    .product-card:nth-child(3n) .card-art { background: linear-gradient(135deg, #35495a, #1c252a 75%); }
+    .card-art span { color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
+    .card-art b { color: rgba(245,242,233,.12); font-family: var(--serif); font-size: 3.8rem; line-height: .8; }
+    .card-body { padding: 1.55rem; }
+    .category { margin: 0 0 .45rem; color: var(--orange); font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .card-body h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+    .card-body p:not(.category) { min-height: 3.2em; margin: .55rem 0; color: var(--muted); font-size: .88rem; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-top: .9rem; }
+    .price { font-size: 1.1rem; font-weight: 800; white-space: nowrap; }
+    .card-link { display: inline-flex; align-items: center; gap: .35rem; padding: .48rem .7rem; border-radius: 6px; background: var(--accent); color: #172013; font-size: .82rem; font-weight: 850; text-decoration: none; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .card-link:hover { transform: translateY(-2px); background: #d7f6b4; box-shadow: 0 7px 18px rgba(201,239,154,.2); }
+    .card-link::after { content: "→"; transition: transform .2s ease; }
+    .card-link:hover::after { transform: translateX(4px); }
+    .product-details { padding-top: 2rem; }
+    .product-block { position: relative; overflow: hidden; margin-bottom: 2.2rem; padding: clamp(1.6rem, 5vw, 2.8rem); border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, var(--surface-light), var(--surface) 65%); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .product-block::before { position: absolute; top: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--orange), var(--accent)); content: ""; transition: width .55s cubic-bezier(.2,.8,.2,1); }
+    .product-block:hover { transform: translateY(-3px); border-color: rgba(201,239,154,.55); box-shadow: 0 18px 38px rgba(0,0,0,.22); }
+    .product-block:hover::before { width: 100%; }
+    .product-block:target { border-color: rgba(201,239,154,.75); scroll-margin-top: 90px; }
+    .product-top { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+    .product-top h3 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); letter-spacing: -.045em; }
+    .product-description { max-width: 760px; margin: .85rem 0; color: var(--muted); line-height: 1.85; }
+    .product-description-en { margin-top: 1rem; }
+    .format { color: var(--muted); font-size: .82rem; }
+    .feature-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; padding: 0; margin: 2rem 0 2.2rem; list-style: none; }
+    .feature-list li { min-width: 0; padding: 1.15rem; border-left: 2px solid var(--accent); background: rgba(16,24,18,.4); color: var(--muted); font-size: .9rem; line-height: 1.75; overflow-wrap: anywhere; transition: transform .25s ease, background .25s ease, border-color .25s ease; }
+    .feature-list li:hover { transform: translateX(5px); border-color: var(--orange); background: rgba(16,24,18,.72); }
+    .feature-list li span { display: block; margin-top: .65rem; color: #e1e6dc; }
+    .purchase-line { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; padding-top: 1.3rem; border-top: 1px solid var(--line); }
+    .buy-button { position: relative; overflow: hidden; min-height: 52px; padding: .75rem 1.2rem; border-radius: 8px; background: var(--accent); color: #172013; font-weight: 850; text-align: center; text-decoration: none; transition: transform .22s ease, box-shadow .25s ease, background .18s ease; }
+    .buy-button::after { position: absolute; top: -80%; bottom: -80%; left: -45%; width: 30%; background: rgba(255,255,255,.35); content: ""; transform: rotate(20deg); transition: left .5s ease; }
+    .buy-button:hover { background: #d7f6b4; transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 28px rgba(201,239,154,.25); }
+    .buy-button:hover::after { left: 120%; }
+    .blog-list, .faq-list { display: grid; gap: 1.2rem; }
+    .story, .faq-item { padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); transition: border-color .25s ease, transform .25s ease, background .25s ease; }
+    .story:hover, .faq-item:hover { transform: translateX(4px); border-color: rgba(201,239,154,.45); background: #1c2920; }
+    .story summary, .faq-item summary { position: relative; display: block; padding-right: 1.7rem; cursor: pointer; font-weight: 750; list-style: none; }
+    .story summary::-webkit-details-marker, .faq-item summary::-webkit-details-marker { display: none; }
+    .story summary::after, .faq-item summary::after { position: absolute; top: 0; right: 0; color: var(--accent); content: "+"; font-size: 1.2rem; line-height: 1; transition: transform .25s ease; }
+    .story[open] summary::after, .faq-item[open] summary::after { transform: rotate(45deg); }
+    .story summary span[lang="en"], .faq-item summary span[lang="en"] { display: block; margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+    .story-body { max-width: 850px; padding-top: 1.2rem; color: var(--muted); }
+    .story[open] .story-body, .faq-item[open] p { animation: fade-up .3s ease-out both; }
+    .story-body h4 { margin: 1.8rem 0 .7rem; color: var(--accent); }
+    .story-body p { margin: 1rem 0; line-height: 1.9; }
+    .faq-item p { max-width: 850px; margin: 1.1rem 1.4rem 0 0; color: var(--muted); line-height: 1.85; }
+    .faq-item p span { display: block; margin-top: .7rem; color: #e0e5dc; }
+    .footer { margin-top: 3rem; padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer p { margin: 0; }
+    .top-link { color: var(--accent); text-decoration: none; }
+    .site-address { flex-basis: 100%; margin: .6rem 0 0; font-size: .8rem; color: var(--muted); }
+    .site-address a { color: var(--accent); }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes orbit-spin { to { transform: rotate(360deg); } }
+    @keyframes cover-float { 0%, 100% { transform: translateY(0) rotate(4deg); } 50% { transform: translateY(-13px) rotate(1deg); } }
+    @keyframes cover-shine { 0%, 18% { transform: translateX(-55%) rotate(8deg); opacity: 0; } 28% { opacity: 1; } 48%, 100% { transform: translateX(55%) rotate(8deg); opacity: 0; } }
+    @keyframes glow-breathe { 0%, 100% { opacity: .48; transform: scale(.88); } 50% { opacity: .9; transform: scale(1.12); } }
+    @keyframes orbit-breathe { 0%, 100% { transform: scale(.96); opacity: .7; } 50% { transform: scale(1.04); opacity: 1; } }
+    @keyframes card-sheen { to { left: 130%; } }
+    @keyframes reading-progress { to { transform: scaleX(1); } }
+    @keyframes scroll-reveal { from { opacity: 0; translate: 0 34px; } to { opacity: 1; translate: 0 0; } }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: minmax(0, 1.1fr) minmax(230px, .9fr); gap: 1.6rem; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 1.4rem, 1120px); }
+      .header-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: .3rem; padding-block: .7rem; }
+      .nav { gap: .8rem; }
+      .nav a { font-size: .82rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: 3.8rem; }
+      .hero-art { min-height: 330px; }
+      .cover { width: 165px; min-height: 215px; }
+      .cover strong { font-size: 1.7rem; }
+      .orbit { width: 245px; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.2rem; }
+      .status-note { margin-top: 1.2rem; }
+      .section { padding-block: 4.5rem; }
+      .section-head, .product-top { align-items: flex-start; flex-direction: column; }
+      .product-grid, .feature-list { grid-template-columns: 1fr; }
+      .card-body p:not(.category) { min-height: 0; }
+      .purchase-line { align-items: stretch; flex-direction: column; }
+      .buy-button { width: 100%; }
+      .footer-inner { flex-direction: column; }
+    }
+    @supports (animation-timeline: scroll()) {
+      .site-header::after { transform: scaleX(1); animation: reading-progress linear both; animation-timeline: scroll(root block); }
+    }
+    @supports (animation-timeline: view()) {
+      .product-card, .product-block, .story, .faq-item {
+        animation: scroll-reveal both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+      .product-card:nth-child(even), .product-block:nth-of-type(even) { animation-range: entry 0% entry 42%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">LECARNET<span>.</span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#collection">Collection</a>
+        <a href="#articles">Articles</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">Planners numériques · Digital planners</p>
+        <h1>Fais de la place à ce qui <em>compte.</em></h1>
+        <p class="hero-copy">Des planners et guides PDF bilingues pour organiser ton budget, tes projets, tes études et ton quotidien — sans te compliquer la vie.</p>
+        <p class="hero-copy" lang="en">Bilingual PDF planners and guides to bring more clarity to your money, projects, studies, and everyday life.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#collection">Explorer les 15 outils <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#articles">Lire les articles</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Aperçu décoratif d'un planner">
+        <div class="orbit"></div>
+        <div class="cover"><small>LECARNET · PDF</small><strong>Planifier avec intention.</strong><span>FRANÇAIS + ENGLISH</span></div>
+        <div class="hero-sticker">A4 + US Letter<br>À ton rythme</div>
+      </div>
+    </section>
+
+    <section class="trust-strip wrap" aria-label="Les points forts">
+      <div class="trust-item"><strong>15 produits ciblés</strong><span>15 focused products</span></div>
+      <div class="trust-item"><strong>PDF à imprimer</strong><span>Printable PDF format</span></div>
+      <div class="trust-item"><strong>A4 + US Letter</strong><span>Deux formats pratiques</span></div>
+      <div class="trust-item"><strong>FR + EN</strong><span>Français et anglais</span></div>
+    </section>
+
+    <div class="wrap status-note" role="status" id="checkout">
+      <strong>Vitrine en préparation :</strong> les boutons « Acheter » ne sont pas encore reliés à un paiement. Les PDF payants restent séparés de cette page publique.
+      <span lang="en">Storefront in progress: “Buy” buttons are not connected to checkout yet. Paid PDFs are kept separate from this public page.</span>
+    </div>
+
+    <section class="section wrap" id="collection" aria-labelledby="collection-title">
+      <div class="section-head">
+        <div><p class="eyebrow">La collection · The collection</p><h2 class="section-title" id="collection-title">Un outil pour chaque <em>prochain pas.</em></h2></div>
+        <p class="section-note">Éditions minimaliste et détaillée · PDF bilingues · A4 + US Letter</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card"><div class="card-art"><span>01 · BUDGET</span><b>€</b></div><div class="card-body"><p class="category">Budget · Money</p><h3>Smart Money Planner</h3><p>Budget, factures et objectifs d'épargne dans un seul espace.</p><div class="card-foot"><span class="price">7,99 €</span><a class="card-link" href="smart-money-planner.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>02 · ÉPARGNE</span><b>30</b></div><div class="card-body"><p class="category">Épargne · Savings</p><h3>30-Day Savings Challenge</h3><p>Un défi progressif pour créer une habitude d'épargne réaliste.</p><div class="card-foot"><span class="price">4,99 €</span><a class="card-link" href="30-day-savings-challenge.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>03 · FOCUS</span><b>01</b></div><div class="card-body"><p class="category">Organisation · Focus</p><h3>Productivity Planner</h3><p>Priorités, projets et habitudes pour une semaine plus claire.</p><div class="card-foot"><span class="price">5,99 €</span><a class="card-link" href="productivity-planner.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>04 · ENTREPRISE</span><b>GO</b></div><div class="card-body"><p class="category">Entreprise · Business</p><h3>Start Your Small Business</h3><p>De l'idée à un plan de lancement que tu peux tester.</p><div class="card-foot"><span class="price">9,99 €</span><a class="card-link" href="start-your-small-business.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>05 · ÉTUDES</span><b>A+</b></div><div class="card-body"><p class="category">Études · Study</p><h3>Student Success Planner</h3><p>Dates importantes, devoirs, révisions et examens au même endroit.</p><div class="card-foot"><span class="price">4,99 €</span><a class="card-link" href="student-success-planner.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>06 · CRÉATION</span><b>✳</b></div><div class="card-body"><p class="category">Création · Creator tools</p><h3>Content Creator Planner</h3><p>Organise tes idées, ton calendrier éditorial et tes publications.</p><div class="card-foot"><span class="price">5,99 €</span><a class="card-link" href="content-creator-planner.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>07 · IA</span><b>AI</b></div><div class="card-body"><p class="category">Outils IA · AI tools</p><h3>AI Prompt Toolkit</h3><p>Structure tes prompts et évalue les réponses générées.</p><div class="card-foot"><span class="price">6,99 €</span><a class="card-link" href="ai-prompt-toolkit.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>08 · BIEN-ÊTRE</span><b>♥</b></div><div class="card-body"><p class="category">Bien-être · Wellness</p><h3>Fitness &amp; Habit Tracker</h3><p>Habitudes, mouvement et récupération à ton rythme.</p><div class="card-foot"><span class="price">4,99 €</span><a class="card-link" href="fitness-habit-tracker.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>09 · CUISINE</span><b>+</b></div><div class="card-body"><p class="category">Cuisine · Food</p><h3>Simple Meal Planner</h3><p>Repas de la semaine, courses et préparation simple.</p><div class="card-foot"><span class="price">4,99 €</span><a class="card-link" href="simple-meal-planner.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>10 · VOYAGE</span><b>↗</b></div><div class="card-body"><p class="category">Voyage · Travel</p><h3>Mindful Travel Planner</h3><p>Un itinéraire souple, un budget et de l'espace pour souffler.</p><div class="card-foot"><span class="price">5,99 €</span><a class="card-link" href="mindful-travel-planner.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>11 · ÉPARGNE</span><b>€</b></div><div class="card-body"><p class="category">Épargne · Savings</p><h3>1000 Euro Savings Challenge</h3><p>Un parcours visuel pour suivre un objectif d'épargne de 1 000 €.</p><div class="card-foot"><span class="price">3,99 €</span><a class="card-link" href="1000-euro-savings-challenge.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>12 · BUDGET</span><b>+</b></div><div class="card-body"><p class="category">Budget · Money</p><h3>Budget Bonus Sheets</h3><p>Des fiches complémentaires pour détailler et suivre ton budget.</p><div class="card-foot"><span class="price">3,99 €</span><a class="card-link" href="budget-bonus-sheets.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>13 · BUDGET</span><b>ZEN</b></div><div class="card-body"><p class="category">Budget · Money</p><h3>Budget Zen Planner Complete</h3><p>Un planner complet pour organiser dépenses, échéances et objectifs.</p><div class="card-foot"><span class="price">11,99 €</span><a class="card-link" href="budget-zen-planner-complete.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>14 · BUDGET</span><b>€</b></div><div class="card-body"><p class="category">Budget · Money</p><h3>Serein Budget Planner Complete</h3><p>Un espace guidé pour établir un budget et avancer sereinement.</p><div class="card-foot"><span class="price">11,99 €</span><a class="card-link" href="serein-budget-planner-complete.html">Voir la fiche</a></div></div></article>
+        <article class="product-card"><div class="card-art"><span>15 · ENTREPRISE</span><b>GO</b></div><div class="card-body"><p class="category">Entreprise · Business</p><h3>Start Your Business Guide</h3><p>Un guide de travail pour structurer et tester une idée d'entreprise.</p><div class="card-foot"><span class="price">8,99 €</span><a class="card-link" href="start-your-business-guide.html">Voir la fiche</a></div></div></article>
+      </div>
+    </section>
+
+    <section class="section product-details wrap" aria-labelledby="details-title">
+      <div class="section-head"><div><p class="eyebrow">Chaque outil en détail</p><h2 class="section-title" id="details-title">Choisis celui qui t'aide à <em>commencer.</em></h2></div></div>
+
+      <article class="product-block" id="smart-money"><p class="category">01 · Budget</p><div class="product-top"><h3>Smart Money Planner</h3><span class="price">7,99 €</span></div><p class="product-description">Un espace clair pour planifier tes revenus, suivre tes dépenses et avancer vers tes objectifs d'épargne.</p><p class="product-description product-description-en" lang="en">A clear place to plan income, track spending, and move toward your savings goals.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Vue mensuelle des revenus, charges et dépenses.<span lang="en">Monthly view of income, fixed costs, and spending.</span></li><li>Suivi des factures, dates et paiements.<span lang="en">Bill tracker for due dates and payments.</span></li><li>Objectifs d'épargne et bilan de fin de mois.<span lang="en">Savings goals and a monthly review.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 7,99 € ↗</a></div></article>
+
+      <article class="product-block" id="savings"><p class="category">02 · Épargne</p><div class="product-top"><h3>30-Day Savings Challenge</h3><span class="price">4,99 €</span></div><p class="product-description">Un défi sur 30 jours pour créer un rythme d'épargne adapté à ton budget.</p><p class="product-description product-description-en" lang="en">A 30-day challenge to build a saving rhythm around your budget.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Un suivi quotidien simple et motivant.<span lang="en">A simple, motivating daily tracker.</span></li><li>Un objectif et une date de départ personnalisables.<span lang="en">A savings target and start date you can personalize.</span></li><li>Un bilan hebdomadaire pour ajuster le défi.<span lang="en">Weekly check-ins to adjust your challenge.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 4,99 € ↗</a></div></article>
+
+      <article class="product-block" id="productivity"><p class="category">03 · Organisation</p><div class="product-top"><h3>Productivity Planner</h3><span class="price">5,99 €</span></div><p class="product-description">Transforme ta liste de tâches en priorités claires, prochaines actions et temps de pause.</p><p class="product-description product-description-en" lang="en">Turn a task list into clear priorities, next actions, and time for breaks.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Priorités hebdomadaires et plan quotidien.<span lang="en">Weekly priorities and a daily focus plan.</span></li><li>Suivi de projets avec étapes concrètes.<span lang="en">Project tracker with clear next actions.</span></li><li>Habitudes et bilan pour garder un rythme durable.<span lang="en">Habit tracking and review for a sustainable pace.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 5,99 € ↗</a></div></article>
+
+      <article class="product-block" id="business"><p class="category">04 · Entreprise</p><div class="product-top"><h3>Start Your Small Business</h3><span class="price">9,99 €</span></div><p class="product-description">Un guide de travail pour passer d'une idée à un premier plan de lancement réaliste.</p><p class="product-description product-description-en" lang="en">A practical workbook to shape an idea into a realistic first launch plan.</p><p class="format">PDF · A4 + US Letter</p><ul class="feature-list"><li>Clarifie le besoin client et la valeur de ton offre.<span lang="en">Define the customer need and the value of your offer.</span></li><li>Évalue les coûts de départ et teste l'idée à petite échelle.<span lang="en">Estimate startup costs and test the idea on a small scale.</span></li><li>Organise les étapes d'un lancement sur 30 jours.<span lang="en">Plan the steps for a 30-day launch.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 9,99 € ↗</a></div></article>
+
+      <article class="product-block" id="student"><p class="category">05 · Études</p><div class="product-top"><h3>Student Success Planner</h3><span class="price">4,99 €</span></div><p class="product-description">Rassemble dates clés, devoirs et sessions de révision dans un plan facile à suivre.</p><p class="product-description product-description-en" lang="en">Bring key dates, assignments, and study sessions into one easy-to-follow plan.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Vue du trimestre et dates importantes.<span lang="en">Term overview and important dates.</span></li><li>Suivi des devoirs et plan d'étude hebdomadaire.<span lang="en">Assignment tracker and weekly study plan.</span></li><li>Préparation aux examens et notions à revoir.<span lang="en">Exam prep and topics to revisit.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 4,99 € ↗</a></div></article>
+
+      <article class="product-block" id="creator"><p class="category">06 · Création</p><div class="product-top"><h3>Content Creator Planner</h3><span class="price">5,99 €</span></div><p class="product-description">Fais passer tes idées dans un calendrier éditorial clair, de la préparation à la publication.</p><p class="product-description product-description-en" lang="en">Move ideas into a clear editorial calendar, from planning through publishing.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Définis ton public, tes thèmes et ton intention.<span lang="en">Clarify your audience, content pillars, and purpose.</span></li><li>Planifie les sujets et les étapes de publication.<span lang="en">Schedule topics and outline each post.</span></li><li>Observe les retours et choisis quoi tester ensuite.<span lang="en">Review audience response and choose what to test next.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 5,99 € ↗</a></div></article>
+
+      <article class="product-block" id="ai-toolkit"><p class="category">07 · Outils IA</p><div class="product-top"><h3>AI Prompt Toolkit</h3><span class="price">6,99 €</span></div><p class="product-description">Une méthode pratique pour formuler des demandes plus claires et mieux évaluer les réponses de l'IA.</p><p class="product-description product-description-en" lang="en">A practical way to write clearer prompts and evaluate AI responses more carefully.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Ajoute contexte, objectif et format attendu à tes prompts.<span lang="en">Give prompts useful context, a goal, and an expected format.</span></li><li>Exemples adaptables pour planifier, rédiger et apprendre.<span lang="en">Adapt examples for planning, writing, and learning.</span></li><li>Repères pour vérifier les réponses et protéger tes données.<span lang="en">Guidance for checking outputs and protecting your data.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 6,99 € ↗</a></div></article>
+
+      <article class="product-block" id="fitness"><p class="category">08 · Bien-être</p><div class="product-top"><h3>Fitness &amp; Habit Tracker</h3><span class="price">4,99 €</span></div><p class="product-description">Suis des habitudes réalistes et planifie le mouvement en respectant ton énergie et ton rythme.</p><p class="product-description product-description-en" lang="en">Track realistic habits and plan movement around your energy and pace.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Suivi des habitudes sur 30 jours.<span lang="en">A 30-day habit tracker.</span></li><li>Planning de mouvement et journal d'activité.<span lang="en">Weekly movement plan and activity log.</span></li><li>Bilan du ressenti, de l'énergie et du repos.<span lang="en">Review energy, how you feel, and recovery.</span></li></ul><div class="purchase-line"><span>Outil d'organisation, pas un avis médical</span><a class="buy-button" href="#checkout">Acheter · 4,99 € ↗</a></div></article>
+
+      <article class="product-block" id="meals"><p class="category">09 · Cuisine</p><div class="product-top"><h3>Simple Meal Planner</h3><span class="price">4,99 €</span></div><p class="product-description">Prépare une semaine de repas simples et une liste de courses facile à utiliser.</p><p class="product-description product-description-en" lang="en">Plan a week of simple meals and make a grocery list that is easy to use.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Menus hebdomadaires et repas flexibles.<span lang="en">Weekly menus with room to adapt.</span></li><li>Liste de courses organisée par catégories.<span lang="en">A grocery list organized by category.</span></li><li>Préparation à l'avance et idées de repas de secours.<span lang="en">Prep-ahead notes and backup meal ideas.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 4,99 € ↗</a></div></article>
+
+      <article class="product-block" id="travel"><p class="category">10 · Voyage</p><div class="product-top"><h3>Mindful Travel Planner</h3><span class="price">5,99 €</span></div><p class="product-description">Prépare les détails essentiels tout en gardant de l'espace pour l'imprévu et le repos.</p><p class="product-description product-description-en" lang="en">Plan the essentials while leaving room for spontaneity and rest.</p><p class="format">PDF bilingue · A4 + US Letter</p><ul class="feature-list"><li>Itinéraire souple et intention de voyage.<span lang="en">A flexible itinerary and trip intention.</span></li><li>Budget par catégorie et liste de bagages.<span lang="en">Category-based budget and packing checklist.</span></li><li>Temps libre et rappel de vérifier les sources officielles.<span lang="en">Free time and a reminder to check official sources.</span></li></ul><div class="purchase-line"><span>À télécharger · Paiement à relier</span><a class="buy-button" href="#checkout">Acheter · 5,99 € ↗</a></div></article>
+    </section>
+
+    <section class="section wrap" id="articles" aria-labelledby="articles-title">
+      <div class="section-head"><div><p class="eyebrow">Conseils pratiques · Practical ideas</p><h2 class="section-title" id="articles-title">À lire et à <em>garder.</em></h2></div><p class="section-note">Trois articles en français et en anglais, inclus dans ce fichier.</p></div>
+      <div class="blog-list">
+        <details class="story"><summary>Un budget serein, une épargne qui tient <span lang="en">· A calmer budget, savings that last</span></summary><div class="story-body"><h4>En français</h4>
+          <p>Un budget utile ne sert pas à vous punir : il vous aide à choisir. Commencez par noter vos revenus, vos dépenses fixes et les achats variables d'un mois normal. Regardez ensuite les chiffres sans jugement. Le Smart Money Planner, proposé à 7,99 €, peut rassembler ces informations, vos objectifs et vos échéances au même endroit. Réservez d'abord l'argent nécessaire au logement, aux factures et à l'alimentation, puis choisissez une somme réaliste pour l'épargne. Même un petit montant régulier crée un repère concret.</p>
+          <p>Pour rendre ce premier pas plus motivant, le 30-Day Savings Challenge à 4,99 € transforme l'épargne en gestes faciles à suivre. Définissez une cible adaptée, puis associez chaque journée à une action : préparer un repas, comparer un abonnement ou mettre de côté quelques euros. Si une journée ne se passe pas comme prévu, reprenez le lendemain. À la fin du mois, faites le bilan : combien avez-vous économisé et quelle idée vous a aidé ? Ajustez votre objectif si nécessaire. Un plan flexible survit mieux à la vraie vie qu'une promesse parfaite. Célébrez la constance, pas seulement le total. Votre argent devient un outil au service de vos priorités, et non une source de stress.</p>
+          <h4 lang="en">In English</h4>
+          <p lang="en">A useful budget is not there to punish you; it helps you make choices. Start by noting your income, fixed costs, and variable spending in an ordinary month. Then look at the numbers without judgment. A category that often exceeds your estimate points to a habit worth understanding, not a personal failure. The Smart Money Planner, priced at €7.99, can keep this information, your goals, and due dates together. First set aside what you need for housing, bills, and food, then choose a realistic amount to save.</p>
+          <p lang="en">To make that first step more engaging, the 30-Day Savings Challenge at €4.99 turns saving into manageable actions. Pick a suitable target, then connect each day to one step: cook a meal, compare a subscription, or set aside a few euros. If one day does not go to plan, begin again tomorrow. At the end of the month, review what happened: how much did you save, and which idea helped? Adjust your target if needed. A flexible plan survives real life better than a perfect promise. Celebrate consistency, not only the final amount. Money can become a tool for your priorities rather than a source of stress.</p>
+        </div></details>
+        <details class="story"><summary>Organiser ses études, son travail et son activité <span lang="en">· Organize study, work, and business</span></summary><div class="story-body"><h4>En français</h4>
+          <p>Quand les cours, les tâches professionnelles et les idées de projet se disputent votre attention, une liste interminable ne suffit pas. Commencez la semaine en choisissant trois résultats importants, puis découpez chacun en actions assez petites pour être réalisées en une séance. Un Productivity Planner à 5,99 € peut aider à réserver des plages de concentration, des pauses et du temps de préparation. Laissez aussi des espaces libres : les urgences et les imprévus font partie du calendrier, même si on ne les connaît pas à l'avance.</p>
+          <p>Pour les études, le Student Success Planner à 4,99 € rapproche les dates d'examen, les travaux à rendre et les révisions. Notez une action précise plutôt que « étudier » : relire un chapitre, résoudre cinq exercices ou demander une explication. Si vous développez une activité, Start Your Small Business à 9,99 € structure vos idées autour d'un client, d'une offre et d'un budget de départ. En fin de semaine, repérez ce qui a avancé et ce qui doit changer. Reportez consciemment les tâches restantes. Choisissez un rythme répétable : la régularité rend les objectifs accessibles. Votre planning doit montrer la prochaine étape et protéger votre énergie.</p>
+          <h4 lang="en">In English</h4>
+          <p lang="en">When classes, work tasks, and project ideas compete for your attention, an endless list is not enough. Start the week by choosing three meaningful outcomes, then break each one into actions small enough to finish in a focused session. A Productivity Planner at €5.99 can help you reserve time for concentration, breaks, and preparation. Leave open space too: urgent requests and unexpected events belong in the calendar, even when you cannot predict them.</p>
+          <p lang="en">For school, the Student Success Planner at €4.99 brings exam dates, assignments, and revision sessions together. Write a specific next action instead of “study”: review one chapter, solve five problems, or ask for clarification. Progress becomes visible, and starting feels easier. If you are building a business, Start Your Small Business at €9.99 can organize ideas around a customer, an offer, and a starting budget. Test your proposal on a small scale before investing heavily. At the end of the week, notice what moved forward and what needs to change. Reschedule unfinished tasks deliberately. Choose a pace you can repeat; consistency makes goals more reachable. Your planner needs to show the next step and protect your energy. Let your priorities—not a crowded page—decide what deserves your attention.</p>
+        </div></details>
+        <details class="story"><summary>Créer, prendre soin de soi et voyager léger <span lang="en">· Create, care for yourself, and travel lightly</span></summary><div class="story-body"><h4>En français</h4>
+          <p>Une routine équilibrée ne remplit pas chaque minute : elle rend les choses importantes plus faciles à reprendre. Si vous créez du contenu, le Content Creator Planner à 5,99 € peut vous aider à noter vos idées, organiser un calendrier éditorial et préparer vos publications sans improviser chaque matin. L'AI Prompt Toolkit à 6,99 € propose un point de départ pour explorer des angles ou reformuler un brouillon ; relisez toujours les résultats et gardez votre voix personnelle. L'outil peut accélérer une étape, mais votre jugement donne au contenu sa valeur.</p>
+          <p>Le même principe s'applique au bien-être. Le Fitness &amp; Habit Tracker à 4,99 € aide à suivre des mouvements simples et des habitudes réalistes, tandis que le Simple Meal Planner, également à 4,99 €, facilite les repas et la liste de courses. Enfin, Mindful Travel Planner à 5,99 € réunit itinéraire, budget, réservations et moments libres. Avant une nouvelle semaine ou un voyage, demandez-vous ce qui vous a donné de l'énergie et ce que vous souhaitez simplifier. Ces outils servent à libérer votre attention pour les personnes, les idées et les expériences qui comptent. Ajustez-les à votre rythme et laissez un peu d'espace dans vos plans.</p>
+          <h4 lang="en">In English</h4>
+          <p lang="en">A balanced routine does not fill every minute; it makes important things easier to return to. If you create content, the Content Creator Planner at €5.99 can help capture ideas, organize an editorial calendar, and prepare posts without starting from scratch each morning. The AI Prompt Toolkit at €6.99 offers a starting point for exploring angles or revising a draft; always review the results and keep your own voice. A tool can speed up one step, but your judgment gives the work its value.</p>
+          <p lang="en">The same idea applies to wellbeing. The Fitness &amp; Habit Tracker at €4.99 helps you follow simple movement and realistic habits, while the Simple Meal Planner, also €4.99, helps plan meals and a grocery list. The Mindful Travel Planner at €5.99 can bring your route, budget, bookings, and free time together. Plan one activity you are excited about, but leave room to wander and rest. Before a new week or trip begins, ask what gave you energy and what could be simpler. These tools free your attention for the people, ideas, and experiences that matter. Adjust them to your pace, and leave a little blank space in your plans on purpose.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="section wrap" id="faq" aria-labelledby="faq-title">
+      <div class="section-head"><div><p class="eyebrow">FAQ · Questions fréquentes</p><h2 class="section-title" id="faq-title">Bon à <em>savoir.</em></h2></div></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Est-ce un produit physique ? <span lang="en">Is it a physical product?</span></summary><p>Non. Ce sont des planners et guides numériques au format PDF ; aucun article physique ne sera expédié.<span lang="en">No. These are digital PDF planners and guides; no physical item will be shipped.</span></p></details>
+        <details class="faq-item"><summary>Quels formats sont prévus ? <span lang="en">Which sizes are available?</span></summary><p>Les produits sont prévus en formats A4 et US Letter. Consulte la fiche correspondante pour les détails.<span lang="en">Products are prepared in A4 and US Letter. See each product section for details.</span></p></details>
+        <details class="faq-item"><summary>Puis-je imprimer ou importer le PDF dans Canva ? <span lang="en">Can I print the PDF or import it into Canva?</span></summary><p>Les fichiers sont prévus pour l'impression. L'importation dans Canva peut regrouper certains éléments ; vérifie les pages avant de les modifier ou de les imprimer.<span lang="en">The files are designed for printing. Importing into Canva may group some elements, so review each page before editing or printing.</span></p></details>
+        <details class="faq-item"><summary>Quand recevrai-je les fichiers ? <span lang="en">When will I receive the files?</span></summary><p>Le paiement et la livraison numérique ne sont pas encore configurés. Aucun achat n'est activé sur cette version.<span lang="en">Payment and digital delivery are not configured yet. Purchases are not enabled on this version.</span></p></details>
+        <details class="faq-item"><summary>Ces outils remplacent-ils un conseil professionnel ? <span lang="en">Do these tools replace professional advice?</span></summary><p>Non. Ce sont des outils d'organisation, pas des conseils financiers, médicaux ou juridiques. Consulte un professionnel qualifié pour une situation personnelle.<span lang="en">No. These are organizational tools, not financial, medical, or legal advice. Consult a qualified professional for personal guidance.</span></p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><p><a class="brand" href="#top">LECARNET<span>.</span></a><br>Des idées utiles, sans complication.</p><a class="top-link" href="#top">Retour en haut ↑</a><p class="site-address">Adresse du site : <a href="https://is.gd/lecarnet">is.gd/lecarnet</a></p></div></footer>
+</body>
+</html>
